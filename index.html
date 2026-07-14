@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet List</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:20px;
+    background:#f5f5f5;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#0066cc;
+    color:#fff;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Fleet List</h2>
+
+<table id="fleetTable">
+<thead>
+<tr>
+<th>Fleet No.</th>
+<th>Registration</th>
+<th>Type</th>
+<th>Livery</th>
+<th>Depot</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<script>
+fetch("https://www.mybustimes.cc/api/operator/fleet/?operator=3956")
+.then(response => response.json())
+.then(data => {
+
+    const tbody = document.querySelector("#fleetTable tbody");
+
+    data.forEach(bus => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${bus.fleetnumber || ""}</td>
+            <td>${bus.registration || ""}</td>
+            <td>${bus.type || ""}</td>
+            <td>${bus.livery || ""}</td>
+            <td>${bus.depot || ""}</td>
+        `;
+
+        tbody.appendChild(row);
+
+    });
+
+})
+.catch(err => {
+    document.body.innerHTML += "<p>Unable to load fleet.</p>";
+    console.error(err);
+});
+</script>
+
+</body>
+</html>
